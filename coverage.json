@@ -1,0 +1,59 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T17:22:21.764Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-16",
+        "summary": "Seed the backend product catalog with at least 9 sample jewelry pieces spread across all three categories (necklaces, rings, bracelets). Each product must include: title, description, price, category, material variants (gold-fill, sterling silver, rose gold-plated) with per-variant inventory counts, personalization options (engraving text support, monogram support, birthstone support, chain length options where applicable), and a lead time label ('Made to order — ships in 5–7 business days'). Example products: '18K Gold-Fill Initial Tag Necklace' (necklace, $68), 'Dainty Bar Nameplate Necklace' (necklace, $72), 'Layered Chain Choker' (necklace, $58), 'Sterling Silver Stacking Ring with Engraving' (ring, $48), 'Thin Band Signet Ring' (ring, $52), 'Open Circle Midi Ring' (ring, $38), 'Rose Gold Birthstone Bar Bracelet' (bracelet, $78), 'Delicate Chain Charm Bracelet' (bracelet, $65), 'Engraved Cuff Bracelet' (bracelet, $82). Ensure the seed function is idempotent (does not duplicate products on repeated calls).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Update the frontend product image mapping utility (frontend/src/utils/productImages.ts) to include image path entries for all 9 seeded sample products. For any product without a real image asset, fall back to an appropriate category-level placeholder image path so that no product card or PDP renders a broken image.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/utils/productImages.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/utils/productImages.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/product-bracelet-birthstone-bar.dim_800x800.png",
+    "frontend/public/assets/generated/product-bracelet-charm-chain.dim_800x800.png",
+    "frontend/public/assets/generated/product-bracelet-engraved-cuff.dim_800x800.png",
+    "frontend/public/assets/generated/product-necklace-bar-nameplate.dim_800x800.png",
+    "frontend/public/assets/generated/product-necklace-initial-tag.dim_800x800.png",
+    "frontend/public/assets/generated/product-necklace-layered-choker.dim_800x800.png",
+    "frontend/public/assets/generated/product-ring-open-circle.dim_800x800.png",
+    "frontend/public/assets/generated/product-ring-signet-band.dim_800x800.png",
+    "frontend/public/assets/generated/product-ring-stacking-engraving.dim_800x800.png",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/utils/productImages.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

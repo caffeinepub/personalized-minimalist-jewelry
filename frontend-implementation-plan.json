@@ -1,0 +1,24 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add sample product pieces to the catalog",
+  "requirements": [
+    {
+      "id": "REQ-17",
+      "summary": "Update frontend product image mapping utility to include image path entries for all 9 seeded sample products with category-level placeholder fallbacks",
+      "acceptanceCriteria": [
+        "All 9 sample products display an image (or a graceful category placeholder) on the Shop page product grid",
+        "All 9 sample products display an image in the PDP image gallery",
+        "No broken image icons appear anywhere in the product listing or detail views",
+        "Product cards for necklaces, rings, and bracelets each show a visually distinct placeholder when no specific product image is mapped"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/productImages.ts",
+          "operation": "modify",
+          "description": "Add image path mappings for all 9 seeded sample products using the generated product image assets located at frontend/public/assets/generated/. Map '18K Gold-Fill Initial Tag Necklace' to frontend/public/assets/generated/product-necklace-initial-tag.dim_800x800.png, 'Dainty Bar Nameplate Necklace' to frontend/public/assets/generated/product-necklace-bar-nameplate.dim_800x800.png, 'Layered Chain Choker' to frontend/public/assets/generated/product-necklace-layered-choker.dim_800x800.png, 'Sterling Silver Stacking Ring with Engraving' to frontend/public/assets/generated/product-ring-stacking-engraving.dim_800x800.png, 'Thin Band Signet Ring' to frontend/public/assets/generated/product-ring-signet-band.dim_800x800.png, 'Open Circle Midi Ring' to frontend/public/assets/generated/product-ring-open-circle.dim_800x800.png, 'Rose Gold Birthstone Bar Bracelet' to frontend/public/assets/generated/product-bracelet-birthstone-bar.dim_800x800.png, 'Delicate Chain Charm Bracelet' to frontend/public/assets/generated/product-bracelet-charm-chain.dim_800x800.png, and 'Engraved Cuff Bracelet' to frontend/public/assets/generated/product-bracelet-engraved-cuff.dim_800x800.png. Ensure the existing getCategoryPlaceholder function returns appropriate placeholder images for necklace, ring, and bracelet categories when a specific product image is not mapped. Verify all paths use the workspace file path convention frontend/public/assets/generated/<filename>.dim_WIDTHxHEIGHT.png and that the getProductImage helper gracefully falls back to category placeholders for any unmapped products."
+        }
+      ]
+    }
+  ]
+}

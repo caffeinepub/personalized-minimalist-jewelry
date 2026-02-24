@@ -1,0 +1,27 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-frontend-product-image-mapping-utility-frontend-src-utils-productimages-ts-to-include-image-path-entries-for-all-9-seeded-sample-products-for-any-product-without-a-real-image-asset-fall-back-to-an-appropriate-category-level-placeholder-image-path-so-that-no-product-card-or-pdp-renders-a-broken-image",
+      "featureTitle": "Update the frontend product image mapping utility (frontend/src/utils/productImages.ts) to include image path entries for all 9 seeded sample products. For any product without a real image asset, fall back to an appropriate category-level placeholder image path so that no product card or PDP renders a broken image.",
+      "files": [
+        "frontend/src/utils/productImages.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

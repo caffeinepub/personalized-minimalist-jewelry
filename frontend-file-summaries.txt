@@ -1,0 +1,19 @@
+{
+  "frontend/src/components/checkout/PaymentStep.tsx": "Multi-step checkout payment form with simulated card input, Apple Pay/Google Pay buttons, and discount code field. Fixed conflicting `block`/`flex` classnames on the Label element by replacing it with a `div` wrapper containing a separate `Label`.",
+  "frontend/src/components/CartLineItem.tsx": "Cart line item component displaying product image, title, personalization summary, quantity stepper, and remove button. Replaced deprecated `flex-shrink-0` with `shrink-0` and removed unused `BIRTHSTONES` import.",
+  "frontend/src/components/Header.tsx": "Sticky site header with logo, desktop navigation, cart badge, and mobile hamburger. Replaced deprecated `flex-shrink-0` with `shrink-0` on the logo link.",
+  "frontend/src/components/SizingChartModal.tsx": "Modal dialog displaying chain length sizing guide with image and descriptions. Removed unused imports (`useEffect`, `useRef`, `X`) and replaced `flex-shrink-0` with `shrink-0`.",
+  "frontend/src/components/checkout/ReviewStep.tsx": "Order review step showing line items with personalization details, shipping info, and totals. Replaced deprecated `flex-shrink-0` with `shrink-0` on the product image.",
+  "frontend/src/components/checkout/ShippingStep.tsx": "Checkout shipping form collecting address details and shipping speed selection. Replaced deprecated `flex-shrink-0` with `shrink-0` on the alert icon.",
+  "frontend/src/pages/HomePage.tsx": "Full homepage with hero section, trust signals bar, category quick-nav, featured products grid (seeded from backend), brand story section, and testimonials strip.",
+  "frontend/src/pages/ShopPage.tsx": "Shop/collection page with product grid, desktop sidebar filters (category, material, price range), active filter chips, sort dropdown, and mobile bottom-sheet filter panel.",
+  "frontend/src/pages/ProductDetailPage.tsx": "Product Detail Page with image gallery, material variant selector, real-time price breakdown, full PersonalizationWidget, quantity selector, add-to-cart, and product info tabs.",
+  "frontend/src/pages/CartPage.tsx": "Full cart page displaying line items with personalization summaries, quantity steppers, remove with toast, order summary sidebar, and empty cart state.",
+  "frontend/src/pages/CheckoutPage.tsx": "Multi-step checkout orchestrator managing shipping, payment, and review steps with order creation via backend and navigation to confirmation page.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page showing success state, order ID, estimated delivery date, line items with personalization details, and continue shopping CTA.",
+  "frontend/src/pages/AboutPage.tsx": "About page with hero image, brand story copy, 3-step process section (Design/Craft/Personalize), values section (Sustainability/Quality/Intimacy), and shop CTA.",
+  "frontend/src/pages/JournalPage.tsx": "Journal/blog index page with three editorial blog post cards and a newsletter signup section.",
+  "frontend/src/pages/PaymentSuccessPage.tsx": "Payment success landing page shown after successful Stripe redirect, with confirmation message and continue shopping button.",
+  "frontend/src/pages/PaymentFailurePage.tsx": "Payment failure landing page shown after failed Stripe redirect, with error message and retry/back-to-shop options.",
+  "frontend/src/utils/productImages.ts": "Product image utility mapping all 9 seeded sample products (n1–n3, r1–r3, b1–b3) to their specific generated PNG assets, with category-level placeholder fallbacks for necklaces, rings, and bracelets, plus helper functions for material/category labels and price formatting."
+}

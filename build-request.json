@@ -1,0 +1,72 @@
+{
+  "kind": "build_request",
+  "title": "Add sample product pieces to the catalog",
+  "projectName": "Lumière Jewelry",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-16",
+      "text": "Seed the backend product catalog with at least 9 sample jewelry pieces spread across all three categories (necklaces, rings, bracelets). Each product must include: title, description, price, category, material variants (gold-fill, sterling silver, rose gold-plated) with per-variant inventory counts, personalization options (engraving text support, monogram support, birthstone support, chain length options where applicable), and a lead time label ('Made to order — ships in 5–7 business days'). Example products: '18K Gold-Fill Initial Tag Necklace' (necklace, $68), 'Dainty Bar Nameplate Necklace' (necklace, $72), 'Layered Chain Choker' (necklace, $58), 'Sterling Silver Stacking Ring with Engraving' (ring, $48), 'Thin Band Signet Ring' (ring, $52), 'Open Circle Midi Ring' (ring, $38), 'Rose Gold Birthstone Bar Bracelet' (bracelet, $78), 'Delicate Chain Charm Bracelet' (bracelet, $65), 'Engraved Cuff Bracelet' (bracelet, $82). Ensure the seed function is idempotent (does not duplicate products on repeated calls).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "add sample pieces"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 9 products exist in the catalog after seeding: at least 3 necklaces, 3 rings, and 3 bracelets",
+        "Each product has a title, description, price, category, and at least one material variant with inventory > 0",
+        "Each product includes applicable personalization option flags (engraving, monogram, birthstone, chain length)",
+        "Calling the seed function multiple times does not create duplicate products",
+        "All products are returned by the getProducts query and visible on the Shop page"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Update the frontend product image mapping utility (frontend/src/utils/productImages.ts) to include image path entries for all 9 seeded sample products. For any product without a real image asset, fall back to an appropriate category-level placeholder image path so that no product card or PDP renders a broken image.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "add sample pieces"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 9 sample products display an image (or a graceful category placeholder) on the Shop page product grid",
+        "All 9 sample products display an image in the PDP image gallery",
+        "No broken image icons appear anywhere in the product listing or detail views",
+        "Product cards for necklaces, rings, and bracelets each show a visually distinct placeholder when no specific product image is mapped"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui/",
+    "Seed function must be idempotent — no duplicate products on repeated invocations",
+    "All new products must conform to the existing Product type defined in backend/main.mo"
+  ],
+  "nonGoals": [
+    "Adding real photography or externally hosted product images",
+    "Creating new product categories beyond necklaces, rings, and bracelets",
+    "Changing the personalization widget or checkout flow",
+    "Adding admin UI for managing the seeded products"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimalist gold-fill initial tag necklace on cream background, flat lay editorial style (product-necklace-initial-tag.dim_800x800.png)",
+      "Minimalist bar nameplate necklace on warm ivory background, flat lay editorial style (product-necklace-bar-nameplate.dim_800x800.png)",
+      "Layered delicate chain choker necklace on cream background, flat lay editorial style (product-necklace-layered-choker.dim_800x800.png)",
+      "Sterling silver thin stacking ring with subtle engraving on marble surface, flat lay editorial style (product-ring-stacking-engraving.dim_800x800.png)",
+      "Minimalist thin band signet ring on warm cream background, flat lay editorial style (product-ring-signet-band.dim_800x800.png)",
+      "Delicate open circle midi ring on ivory background, flat lay editorial style (product-ring-open-circle.dim_800x800.png)",
+      "Rose gold birthstone bar bracelet on cream linen background, flat lay editorial style (product-bracelet-birthstone-bar.dim_800x800.png)",
+      "Delicate gold chain charm bracelet on warm ivory background, flat lay editorial style (product-bracelet-charm-chain.dim_800x800.png)",
+      "Minimalist engraved cuff bracelet on marble surface, flat lay editorial style (product-bracelet-engraved-cuff.dim_800x800.png)"
+    ],
+    "edits": []
+  }
+}

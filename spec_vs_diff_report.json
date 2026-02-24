@@ -1,0 +1,32 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T17:22:21.760Z",
+  "summary": "The diff implements REQ-17 fully via frontend/src/utils/productImages.ts with product-specific image mappings and category placeholders. REQ-16 appears partially implemented in backend/main.mo (truncated), showing the Product type and state setup, but the actual seed function with all 9 products, idempotency logic, personalization options, lead time labels, and material variants with inventory counts cannot be confirmed due to truncation.",
+  "missing_requirements": [
+    {
+      "id": "REQ-16",
+      "requirement": "Seed the backend product catalog with at least 9 sample jewelry pieces with all required fields (title, description, price, category, material variants with inventory, personalization options, lead time label). Seed function must be idempotent.",
+      "reason": "The backend/main.mo diff is truncated and cuts off before the seed function body is shown. While the Product type is defined correctly and state maps are initialized, the actual seeding logic (9 products, idempotency check, personalization flags, lead time label, material variants with inventory counts) cannot be confirmed as implemented from the available diff.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "getMaterialLabel, getCategoryLabel, and formatPrice helper functions added to productImages.ts",
+      "reason": "These utility functions were not requested in REQ-17, which only asks for image path entries and category-level placeholder fallbacks in the product image mapping utility.",
+      "evidence": [
+        "frontend/src/utils/productImages.ts"
+      ]
+    }
+  ],
+  "confidence": 0.55,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/utils/productImages.ts",
+    "project_state.json"
+  ]
+}

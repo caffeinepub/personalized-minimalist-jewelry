@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Complete e-commerce website for a Personalized Minimalist Jewelry brand. Small direct-to-consumer brand selling handcrafted customizable minimalist necklaces, rings, and bracelets with initials, engravings, birthstones, and chain-length options. Mobile-first, minimal/airy aesthetic targeting women and gift buyers aged 22–45.",
+  "architectural_notes": [
+    "Two stack options: (1) Shopify/Shopify Plus for fastest time-to-market; (2) Headless Next.js + Shopify/Commerce.js + Stripe for custom frontend",
+    "Payments: Stripe (cards), Apple Pay, Google Pay, optional Shop Pay",
+    "Analytics: GA4 + e-commerce events, Meta Pixel, Google Tag Manager",
+    "Email: Klaviyo or Mailchimp for abandoned cart and post-purchase flows",
+    "Image handling: responsive srcset, WebP, CDN (Cloudflare or Vercel)",
+    "Security/compliance: TLS, PCI via provider, GDPR cookie banner, data export/delete",
+    "Personalization data saved as order line item attributes; visible in confirmation email and admin order view",
+    "Mobile-first responsive layout; minimal airy aesthetic with whitespace and subtle borders/shadows"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimalist gold-fill initial tag necklace on cream background, flat lay editorial style (product-necklace-initial-tag.dim_800x800.png)\n- Minimalist bar nameplate necklace on warm ivory background, flat lay editorial style (product-necklace-bar-nameplate.dim_800x800.png)\n- Layered delicate chain choker necklace on cream background, flat lay editorial style (product-necklace-layered-choker.dim_800x800.png)\n- Sterling silver thin stacking ring with subtle engraving on marble surface, flat lay editorial style (product-ring-stacking-engraving.dim_800x800.png)\n- Minimalist thin band signet ring on warm cream background, flat lay editorial style (product-ring-signet-band.dim_800x800.png)\n- Delicate open circle midi ring on ivory background, flat lay editorial style (product-ring-open-circle.dim_800x800.png)\n- Rose gold birthstone bar bracelet on cream linen background, flat lay editorial style (product-bracelet-birthstone-bar.dim_800x800.png)\n- Delicate gold chain charm bracelet on warm ivory background, flat lay editorial style (product-bracelet-charm-chain.dim_800x800.png)\n- Minimalist engraved cuff bracelet on marble surface, flat lay editorial style (product-bracelet-engraved-cuff.dim_800x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-multi-page-react-frontend-with-the-following-pages-home-hero-featured-products-brand-story-trust-signals-shop-collection-product-grid-with-filters-product-detail-page-pdp-cart-page-drawer-checkout-multi-step-shipping-payment-review-confirmation-order-confirmation-about-and-a-journal-blog-index-page-navigation-must-be-mobile-first-with-a-hamburger-menu-on-mobile-and-a-clean-horizontal-nav-on-desktop",
+      "title": "Build a multi-page React frontend with the following pages: Home (hero + featured products + brand story + trust signals), Shop/Collection (product grid with filters), Product Detail Page (PDP), Cart page/drawer, Checkout (multi-step: shipping → payment → review → confirmation), Order Confirmation, About, and a Journal/Blog index page. Navigation must be mobile-first with a hamburger menu on mobile and a clean horizontal nav on desktop.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-calm-refined-minimal-visual-theme-consistently-across-the-entire-site-use-the-following-design-tokens-primary-warm-cream-ivory-faf8f5-warm-charcoal-text-2c2c2c-soft-gold-accent-c9a96e-success-green-4a7c6f-error-red-c0392b-plus-a-light-border-gray-e8e4df-heading-font-cormorant-garamond-light-regular-medium-weights-body-font-inter-regular-medium-generous-whitespace-subtle-1px-borders-minimal-drop-shadows-airy-editorial-feel-inspired-by-luxury-minimal-jewelry-brands",
+      "title": "Apply a calm, refined, minimal visual theme consistently across the entire site. Use the following design tokens: Primary warm cream/ivory (#FAF8F5), Warm charcoal text (#2C2C2C), Soft gold accent (#C9A96E), Success green (#4A7C6F), Error red (#C0392B), plus a light border gray (#E8E4DF). Heading font: Cormorant Garamond (light/regular/medium weights). Body font: Inter (regular/medium). Generous whitespace, subtle 1px borders, minimal drop shadows. Airy, editorial feel inspired by luxury minimal jewelry brands.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-homepage-with-1-a-full-width-hero-section-with-headline-wear-your-story-and-supporting-copy-handcrafted-minimalist-jewelry-made-just-for-you-each-piece-engraved-chosen-and-cherished-with-a-primary-cta-button-shop-the-collection-2-a-featured-products-grid-3-4-cards-3-a-brand-story-craft-section-with-an-editorial-image-and-short-copy-emphasizing-handcraft-and-quality-4-a-trust-signal-bar-free-shipping-threshold-made-to-order-quality-secure-checkout-easy-returns-5-a-category-quick-nav-necklaces-rings-bracelets-6-a-testimonials-strip",
+      "title": "Build the Homepage with: (1) a full-width hero section with headline 'Wear Your Story.' and supporting copy 'Handcrafted minimalist jewelry, made just for you. Each piece engraved, chosen, and cherished.' with a primary CTA button 'Shop the Collection'; (2) a featured products grid (3–4 cards); (3) a brand story/craft section with an editorial image and short copy emphasizing handcraft and quality; (4) a trust-signal bar (free shipping threshold, made-to-order quality, secure checkout, easy returns); (5) a category quick-nav (Necklaces, Rings, Bracelets); (6) a testimonials strip.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-shop-collection-page-with-a-product-grid-and-filtering-sorting-controls-filters-category-necklaces-rings-bracelets-material-gold-fill-sterling-silver-rose-gold-plated-price-range-sort-options-featured-price-low-to-high-price-high-to-low-newest-each-product-card-shows-product-image-title-price-material-badge-and-a-quick-personalize-add-cta-cards-link-to-the-full-pdp-show-item-count-and-active-filter-chips-filters-collapse-to-a-bottom-sheet-on-mobile",
+      "title": "Build the Shop/Collection page with a product grid and filtering/sorting controls. Filters: category (necklaces, rings, bracelets), material (gold-fill, sterling silver, rose gold-plated), price range. Sort options: featured, price low-to-high, price high-to-low, newest. Each product card shows: product image, title, price, material badge, and a quick 'Personalize & Add' CTA. Cards link to the full PDP. Show item count and active filter chips. Filters collapse to a bottom sheet on mobile.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-product-detail-page-pdp-with-the-following-layout-left-column-image-gallery-main-image-with-zoom-on-hover-tap-thumbnail-strip-below-right-column-product-title-price-with-real-time-personalization-price-adjustment-breakdown-short-description-material-variant-selector-gold-fill-sterling-silver-rose-gold-plated-with-inventory-state-personalization-widget-see-req-8-quantity-selector-add-to-cart-button-shipping-lead-time-badge-made-to-order-ships-in-5-7-business-days-and-returns-policy-note-include-product-tabs-below-the-fold-details-care-instructions-shipping-returns-show-three-sample-product-titles-18k-gold-fill-initial-tag-necklace-sterling-silver-stacking-ring-with-engraving-rose-gold-birthstone-bar-bracelet",
+      "title": "Build the Product Detail Page (PDP) with the following layout: left column = image gallery (main image with zoom on hover/tap, thumbnail strip below); right column = product title, price (with real-time personalization price adjustment breakdown), short description, material variant selector (gold-fill / sterling silver / rose gold-plated) with inventory state, personalization widget (see REQ-8), quantity selector, Add to Cart button, shipping lead time badge ('Made to order — ships in 5–7 business days'), and returns policy note. Include product tabs below the fold: Details, Care Instructions, Shipping & Returns. Show three sample product titles: '18K Gold-Fill Initial Tag Necklace', 'Sterling Silver Stacking Ring with Engraving', 'Rose Gold Birthstone Bar Bracelet'.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-personalization-widget-as-a-self-contained-component-within-the-pdp-it-must-include-1-text-engraving-input-with-live-character-counter-max-20-chars-for-necklaces-max-10-for-rings-font-selector-serif-script-sans-modern-and-case-toggle-as-typed-uppercase-2-monogram-input-with-3-separate-character-fields-that-auto-format-to-last-first-middle-order-with-a-tooltip-explaining-the-convention-3-birthstone-selector-using-circular-color-swatches-with-accessible-labels-and-tooltips-show-x-xx-price-adjustment-label-when-applicable-4-chain-length-radio-buttons-14in-16in-18in-20in-24in-with-a-see-sizing-chart-trigger-that-opens-a-modal-with-a-visual-guide-5-gift-wrap-toggle-and-gift-message-textarea-placeholder-write-a-personal-note-we-ll-include-it-with-your-order-6-live-svg-text-overlay-preview-on-the-main-product-image-showing-the-engraved-text-in-the-selected-font-fallback-to-a-static-mockup-image-if-svg-unavailable-validation-strip-emoji-and-unsupported-characters-show-inline-error-messages-never-allow-form-submit-with-invalid-personalization",
+      "title": "Build the Personalization Widget as a self-contained component within the PDP. It must include: (1) Text engraving input with live character counter (max 20 chars for necklaces, max 10 for rings), font selector (Serif Script / Sans Modern), and case toggle (As Typed / UPPERCASE); (2) Monogram input with 3 separate character fields that auto-format to Last-First-Middle order with a tooltip explaining the convention; (3) Birthstone selector using circular color swatches with accessible labels and tooltips — show '+$X.XX' price adjustment label when applicable; (4) Chain length radio buttons (14in, 16in, 18in, 20in, 24in) with a 'See sizing chart' trigger that opens a modal with a visual guide; (5) Gift wrap toggle and gift message textarea (placeholder: 'Write a personal note — we'll include it with your order'); (6) Live SVG/text overlay preview on the main product image showing the engraved text in the selected font; fallback to a static mockup image if SVG unavailable. Validation: strip emoji and unsupported characters, show inline error messages, never allow form submit with invalid personalization.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-cart-drawer-slide-in-from-right-on-desktop-bottom-sheet-on-mobile-and-a-full-cart-page-cart-shows-line-items-with-product-image-title-personalization-summary-engraving-text-birthstone-chain-length-etc-material-variant-quantity-stepper-line-price-and-remove-button-shows-subtotal-estimated-shipping-note-and-a-proceed-to-checkout-cta-empty-cart-state-shows-your-cart-is-empty-start-with-something-beautiful-with-a-browse-collection-link-cart-item-count-badge-is-shown-on-the-header-icon-and-updates-in-real-time",
+      "title": "Build a Cart drawer (slide-in from right on desktop, bottom sheet on mobile) and a full Cart page. Cart shows: line items with product image, title, personalization summary (engraving text, birthstone, chain length, etc.), material variant, quantity stepper, line price, and remove button. Shows subtotal, estimated shipping note, and a 'Proceed to Checkout' CTA. Empty cart state shows: 'Your cart is empty. Start with something beautiful.' with a 'Browse Collection' link. Cart item count badge is shown on the header icon and updates in real time.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-multi-step-checkout-flow-with-three-steps-1-shipping-collect-name-email-address-select-shipping-speed-standard-5-7-days-free-0-express-2-3-days-12-overnight-25-show-international-customs-disclaimer-for-non-us-addresses-2-payment-stripe-card-element-integration-card-number-expiry-cvc-apple-pay-google-pay-buttons-when-available-discount-code-input-field-3-order-review-summary-of-items-with-personalization-details-shipping-method-total-with-tax-estimate-gift-wrap-indicator-place-order-cta-place-my-order-xx-xx-after-successful-order-creation-redirect-to-order-confirmation-page-showing-order-number-summary-estimated-delivery-date-and-continue-shopping-link",
+      "title": "Build a multi-step Checkout flow with three steps: (1) Shipping — collect name, email, address, select shipping speed (Standard 5–7 days free/$0, Express 2–3 days/$12, Overnight/$25); show international customs disclaimer for non-US addresses; (2) Payment — Stripe card element integration (card number, expiry, CVC), Apple Pay / Google Pay buttons when available, discount code input field; (3) Order Review — summary of items with personalization details, shipping method, total with tax estimate, gift wrap indicator, place order CTA 'Place My Order — $XX.XX'. After successful order creation, redirect to Order Confirmation page showing order number, summary, estimated delivery date, and 'Continue Shopping' link.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-sticky-minimal-header-component-with-brand-logo-wordmark-lumi-re-on-the-left-navigation-links-shop-about-journal-in-the-center-on-desktop-and-icons-on-the-right-search-account-cart-with-badge-on-mobile-show-logo-left-hamburger-right-the-hamburger-opens-a-full-screen-nav-overlay-with-links-and-close-button-header-becomes-solid-white-with-a-bottom-border-on-scroll-transparent-blurred-on-hero-include-a-thin-top-announcement-bar-free-shipping-on-orders-over-75-handcrafted-with-care-that-can-be-dismissed",
+      "title": "Build a sticky, minimal header component with: brand logo/wordmark ('Lumière') on the left, navigation links (Shop, About, Journal) in the center on desktop, and icons on the right (search, account, cart with badge). On mobile, show logo left, hamburger right. The hamburger opens a full-screen nav overlay with links and close button. Header becomes solid white with a bottom border on scroll (transparent/blurred on hero). Include a thin top announcement bar ('Free shipping on orders over $75 · Handcrafted with care') that can be dismissed.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-footer-with-brand-tagline-navigation-columns-shop-help-company-newsletter-signup-input-join-our-world-get-early-access-and-care-tips-social-icons-instagram-pinterest-legal-links-privacy-policy-terms-return-policy-and-copyright-line-include-a-prominent-returns-personalization-policy-note-personalized-items-are-final-sale-non-personalized-items-may-be-returned-within-14-days",
+      "title": "Build a footer with: brand tagline, navigation columns (Shop, Help, Company), newsletter signup input ('Join our world — get early access and care tips'), social icons (Instagram, Pinterest), legal links (Privacy Policy, Terms, Return Policy), and copyright line. Include a prominent 'Returns & Personalization Policy' note: 'Personalized items are final sale. Non-personalized items may be returned within 14 days.'",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-accessibility-requirements-across-all-interactive-components-all-form-inputs-and-controls-have-associated-labels-color-swatches-and-icon-buttons-have-aria-label-modals-are-focus-trapped-with-role-dialog-and-aria-modal-true-cart-drawer-has-role-dialog-focus-is-managed-on-route-changes-all-images-have-descriptive-alt-text-product-images-include-personalization-summary-when-customized-keyboard-navigation-works-for-all-personalization-controls-including-swatches-and-radio-groups-contrast-ratios-meet-wcag-aa-4-5-1-for-body-text",
+      "title": "Implement accessibility requirements across all interactive components: all form inputs and controls have associated labels; color swatches and icon buttons have aria-label; modals are focus-trapped with role='dialog' and aria-modal='true'; cart drawer has role='dialog'; focus is managed on route changes; all images have descriptive alt text (product images include personalization summary when customized); keyboard navigation works for all personalization controls including swatches and radio groups; contrast ratios meet WCAG AA (≥ 4.5:1 for body text).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-embed-json-ld-structured-data-on-each-product-detail-page-using-the-product-schema-with-offer-and-aggregaterating-fields-example-for-18k-gold-fill-initial-tag-necklace-name-description-brand-image-sku-offers-price-pricecurrency-availability-seller-aggregaterating-ratingvalue-4-8-reviewcount-124-also-add-homepage-organization-schema-and-breadcrumblist-schema-on-collection-and-pdp-pages",
+      "title": "Embed JSON-LD structured data on each Product Detail Page using the Product schema with Offer and AggregateRating fields. Example for '18K Gold-Fill Initial Tag Necklace': name, description, brand, image, sku, offers (price, priceCurrency, availability, seller), aggregateRating (ratingValue: 4.8, reviewCount: 124). Also add homepage Organization schema and BreadcrumbList schema on collection and PDP pages.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-about-page-with-brand-story-section-headline-made-by-hand-worn-with-meaning-2-3-paragraphs-about-the-craft-and-the-maker-a-process-section-3-steps-design-craft-personalize-with-icons-and-a-values-section-sustainability-quality-intimacy-add-a-journal-blog-index-page-listing-3-sample-blog-post-cards-with-titles-how-to-choose-the-right-chain-length-for-your-necklace-the-meaning-behind-birthstone-jewelry-gift-guide-personalized-jewelry-for-every-relationship-each-card-shows-title-excerpt-and-a-read-more-link",
+      "title": "Add an About page with: brand story section (headline 'Made by hand, worn with meaning.', 2–3 paragraphs about the craft and the maker), a process section (3 steps: Design → Craft → Personalize with icons), and a values section (Sustainability, Quality, Intimacy). Add a Journal/Blog index page listing 3 sample blog post cards with titles: 'How to Choose the Right Chain Length for Your Necklace', 'The Meaning Behind Birthstone Jewelry', 'Gift Guide: Personalized Jewelry for Every Relationship'. Each card shows title, excerpt, and a 'Read More' link.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-frontend-product-image-mapping-utility-frontend-src-utils-productimages-ts-to-include-image-path-entries-for-all-9-seeded-sample-products-for-any-product-without-a-real-image-asset-fall-back-to-an-appropriate-category-level-placeholder-image-path-so-that-no-product-card-or-pdp-renders-a-broken-image",
+      "title": "Update the frontend product image mapping utility (frontend/src/utils/productImages.ts) to include image path entries for all 9 seeded sample products. For any product without a real image asset, fall back to an appropriate category-level placeholder image path so that no product card or PDP renders a broken image.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Sitemap & page list",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Desktop and mobile low-fidelity annotated wireframes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "High-level visual style guide (palette, typography, imagery, iconography, spacing)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "UI component inventory with states (header, footer, product card, PDP, cart, checkout, account, search, filters, microinteractions)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Product Detail Page (PDP) spec with copy, SKU/variant logic, SEO metadata, and JSON-LD structured data",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Personalization UI flow & UX rules (validation, character limits, live preview, pricing adjustments, inventory/variant handling)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Checkout flow & integrations (Stripe/Apple Pay/Google Pay, shipping, tax, discounts, gift wrap, order confirmation, email templates)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Accessibility checklist and ARIA attribute recommendations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Performance & technical stack recommendation (Shopify vs Headless Next.js+Stripe) with tradeoffs and deployment notes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "SEO & marketing essentials (URL structure, meta templates, blog titles, schema, social sharing, Google Shopping/Meta catalogs)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "QA & testing plan and launch checklist",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Handoff package list and sprint timeline (Figma, wireframes, assets, CSS/Tailwind config, JSON product import, React PDP component, API contract, README)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Implement a backend data model and API for the jewelry product catalog. Each product must support: title, description, price, material variants (gold-fill, sterling silver, rose gold-plated), inventory per variant, personalization options (engraving text, monogram, birthstone, chain length), lead time label (made-to-order), and product category (necklace, ring, bracelet). Seed with at least 6 sample products across the three categories.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Implement a backend order model that captures full personalization data per line item. Each order line item must store: product ID, chosen variant (material), engraving text, font choice, case option, monogram (3 letters), birthstone color, chain length, quantity, unit price at time of purchase, gift wrap toggle, and gift message text. Orders must be retrievable with all personalization fields visible in the admin view.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Seed the backend product catalog with at least 9 sample jewelry pieces spread across all three categories (necklaces, rings, bracelets). Each product must include: title, description, price, category, material variants (gold-fill, sterling silver, rose gold-plated) with per-variant inventory counts, personalization options (engraving text support, monogram support, birthstone support, chain length options where applicable), and a lead time label ('Made to order — ships in 5–7 business days'). Example products: '18K Gold-Fill Initial Tag Necklace' (necklace, $68), 'Dainty Bar Nameplate Necklace' (necklace, $72), 'Layered Chain Choker' (necklace, $58), 'Sterling Silver Stacking Ring with Engraving' (ring, $48), 'Thin Band Signet Ring' (ring, $52), 'Open Circle Midi Ring' (ring, $38), 'Rose Gold Birthstone Bar Bracelet' (bracelet, $78), 'Delicate Chain Charm Bracelet' (bracelet, $65), 'Engraved Cuff Bracelet' (bracelet, $82). Ensure the seed function is idempotent (does not duplicate products on repeated calls).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Personalized Minimalist Jewelry",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

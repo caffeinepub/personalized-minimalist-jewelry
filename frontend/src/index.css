@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Lumière Brand Palette */
+    --cream: 97.5% 0.008 80;
+    --charcoal: 22% 0.005 60;
+    --gold: 72% 0.08 65;
+    --gold-light: 88% 0.04 70;
+    --gold-dark: 58% 0.1 60;
+    --success: 48% 0.08 165;
+    --error: 45% 0.18 25;
+    --border-subtle: 92% 0.006 75;
+    --warm-white: 99% 0.004 80;
+
+    /* Shadcn tokens mapped to brand */
+    --radius: 0.25rem;
+    --background: 97.5% 0.008 80;
+    --foreground: 22% 0.005 60;
+    --card: 99% 0.004 80;
+    --card-foreground: 22% 0.005 60;
+    --popover: 99% 0.004 80;
+    --popover-foreground: 22% 0.005 60;
+    --primary: 22% 0.005 60;
+    --primary-foreground: 97.5% 0.008 80;
+    --secondary: 95% 0.006 75;
+    --secondary-foreground: 22% 0.005 60;
+    --muted: 95% 0.006 75;
+    --muted-foreground: 52% 0.008 60;
+    --accent: 72% 0.08 65;
+    --accent-foreground: 22% 0.005 60;
+    --destructive: 45% 0.18 25;
+    --destructive-foreground: 97.5% 0.008 80;
+    --border: 92% 0.006 75;
+    --input: 92% 0.006 75;
+    --ring: 72% 0.08 65;
+    --chart-1: 72% 0.08 65;
+    --chart-2: 48% 0.08 165;
+    --chart-3: 22% 0.005 60;
+    --chart-4: 65% 0.06 70;
+    --chart-5: 80% 0.05 75;
+    --sidebar: 97.5% 0.008 80;
+    --sidebar-foreground: 22% 0.005 60;
+    --sidebar-primary: 22% 0.005 60;
+    --sidebar-primary-foreground: 97.5% 0.008 80;
+    --sidebar-accent: 95% 0.006 75;
+    --sidebar-accent-foreground: 22% 0.005 60;
+    --sidebar-border: 92% 0.006 75;
+    --sidebar-ring: 72% 0.08 65;
+  }
+
+  .dark {
+    --background: 18% 0.005 60;
+    --foreground: 95% 0.006 75;
+    --card: 22% 0.005 60;
+    --card-foreground: 95% 0.006 75;
+    --popover: 22% 0.005 60;
+    --popover-foreground: 95% 0.006 75;
+    --primary: 95% 0.006 75;
+    --primary-foreground: 22% 0.005 60;
+    --secondary: 28% 0.005 60;
+    --secondary-foreground: 95% 0.006 75;
+    --muted: 28% 0.005 60;
+    --muted-foreground: 65% 0.006 60;
+    --accent: 72% 0.08 65;
+    --accent-foreground: 18% 0.005 60;
+    --destructive: 55% 0.18 25;
+    --destructive-foreground: 97.5% 0.008 80;
+    --border: 1 0 0 / 12%;
+    --input: 1 0 0 / 15%;
+    --ring: 72% 0.08 65;
+    --sidebar: 22% 0.005 60;
+    --sidebar-foreground: 95% 0.006 75;
+    --sidebar-primary: 72% 0.08 65;
+    --sidebar-primary-foreground: 18% 0.005 60;
+    --sidebar-accent: 28% 0.005 60;
+    --sidebar-accent-foreground: 95% 0.006 75;
+    --sidebar-border: 1 0 0 / 12%;
+    --sidebar-ring: 72% 0.08 65;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+  .text-success {
+    color: oklch(var(--success));
+  }
+  .text-error {
+    color: oklch(var(--error));
+  }
+  .bg-cream {
+    background-color: oklch(var(--cream));
+  }
+  .bg-warm-white {
+    background-color: oklch(var(--warm-white));
+  }
+  .text-charcoal {
+    color: oklch(var(--charcoal));
+  }
+  .border-subtle {
+    border-color: oklch(var(--border-subtle));
+  }
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+  .animate-slide-in-up {
+    animation: slideInUp 0.3s ease-out;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
